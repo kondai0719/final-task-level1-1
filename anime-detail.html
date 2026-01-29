@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>劇場版ハイキュー！！ vs小さな巨人 - AnimeHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="base.css">
+    <link rel="icon" href="images/スクリーンショット 2026-01-29 111721.png">
+    <style>
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .rating-stars {
+            color: #fbbf24;
+        }
+
+        .rating-large {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .character-card {
+            transition: transform 0.3s ease;
+
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .character-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            filter: invert(1) brightness(1.3) contrast(1.3);
+        }
+
+        .accordion-button::after {
+            filter: invert(0);
+        }
+
+
+        .stat-card {
+            background: linear-gradient(135deg, #4c1d95 0%, #312e81 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .action-btn {
+            transition: transform 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+            object-position: 50% 15%;
+            border-radius: 10px;
+        }
+
+        .float-link {
+            display: inline-block;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .float-link:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ナビゲーションバー -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-film"></i> AnimeHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">ホーム</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="anime-list.html">作品一覧</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="anime-ranking.html">ランキング</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="anime-mylist.html">マイリスト</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="anime-community.html">コミュニティ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-lg-none" href="anime-login.html">ログイン</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#summary">あらすじ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#info">作品情報</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#characters">キャラクター</a>
+                    </li>
+
+                </ul>
+                <a href="anime-login.html" class="btn btn-light ms-3 d-none d-lg-block">
+                    <i class="bi bi-person-circle"></i> ログイン</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- パンくずリスト -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">ホーム</a></li>
+                <li class="breadcrumb-item"><a href="anime-list.html">作品一覧</a></li>
+                <li class="breadcrumb-item active" aria-current="page">劇場版ハイキュー！！ vs小さな巨人</li>
+            </ol>
+        </nav>
+
+        <!-- 作品メイン情報 -->
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <!-- 画像カルーセル -->
+                <div id="animeCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#animeCarousel" data-bs-slide-to="0"
+                            class="active"></button>
+                        <button type="button" data-bs-target="#animeCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#animeCarousel" data-bs-slide-to="2"></button>
+                        <button type="button" data-bs-target="#animeCarousel" data-bs-slide-to="3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="images/スクリーンショット 2026-01-21 121154.png" class="d-block w-100" alt="メインビジュアル">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                <h5>メインビジュアル</h5>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/スクリーンショット 2026-01-22 161611.png" class="d-block w-100" alt="烏野高校">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                <h5>烏野高校</h5>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/スクリーンショット 2026-01-22 160858.png" class="d-block w-100" alt="白鳥沢学園">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                <h5>白鳥沢学園</h5>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/スクリーンショット 2026-01-22 162223.png" class="d-block w-100" alt="稲荷崎高校">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                <h5>稲荷崎高校</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#animeCarousel"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                        <span class="visually-hidden">前へ</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#animeCarousel"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                        <span class="visually-hidden">次へ</span>
+                    </button>
+                </div>
+
+                <!-- タイトルと基本情報 -->
+                <div class="mb-4">
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge bg-primary fs-6">スポーツ</span>
+                        <span class="badge bg-warning text-dark fs-6">バレーボール</span>
+                        <span class="badge bg-success fs-6">2027年公開決定</span>
+                        <span class="badge bg-danger fs-6">人気</span>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-3">劇場版ハイキュー！！ vs小さな巨人</h1>
+                    <p class="lead text-muted">Gekijyoban Haikyu-!! vs Thiisanakyojin</p>
+                </div>
+
+                <!-- あらすじ -->
+                <div class="card mb-4" id="summary">
+                    <div class="card-body">
+                        <h3 class="card-title fw-bold mb-3"><i class="bi bi-book"></i> あらすじ</h3>
+                        <p class="card-text">
+                            春高準々決勝で烏野高校が因縁のライバル・音駒高校を破った後、星海光来擁する鴎台高校と激突し、日向と星海の「小さな巨人」対決が描かれる物語。
+                        </p>
+                        <p class="card-text">
+                            互いに「小さな巨人」を自認する日向と星海が、コート上で激しくぶつかり合う。
+                        </p>
+                        <p class="card-text">
+                            ※小さな巨人・・・小柄ながら驚異的な跳躍力と得点能力を持つ人のこと。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 作品情報アコーディオン -->
+                <div class="accordion mb-4" id="animeInfoAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#staffInfo">
+                                <i class="bi bi-people-fill me-2"></i> スタッフ情報
+                            </button>
+                        </h2>
+                        <div id="staffInfo" class="accordion-collapse collapse show"
+                            data-bs-parent="#animeInfoAccordion">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <strong>原作:</strong> 古舘春一
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>監督:</strong> 満仲 勧
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>シリーズ構成:</strong> 岸本卓
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>キャラクターデザイン:</strong> 岸田 隆宏
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>音楽:</strong> 林 ゆうき、橘 麻美
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>アニメーション制作:</strong> Production I.G
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#broadcastInfo">
+                                <i class="bi bi-tv me-2"></i> 放送情報
+                            </button>
+                        </h2>
+                        <div id="broadcastInfo" class="accordion-collapse collapse"
+                            data-bs-parent="#animeInfoAccordion">
+                            <div class="accordion-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <strong>放送時期</strong>
+                                        <p>第1期: 2014年4月～9月</p>
+                                        <p>第2期: 2015年10月～2016年3月</p>
+                                        <p>第3期: 2016年10月～12月</p>
+                                        <p>第4期</p>
+                                        <p>第1クール: 2020年1月～4月</p>
+                                        <p>第2クール: 2020年10月～12月</p>
+                                        <strong>映画公開時期:</strong> 2027年
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>話数</strong>
+                                        <p>全25話</p>
+                                        <p>全25話</p>
+                                        <p>全10話</p>
+                                        <p>全25話</p>
+                                        <p>(13話)</p>
+                                        <p>(12話)</p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>放送局:</strong> MBS TBS系列 他
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong>放送日時:</strong> 毎週金曜 24:00〜
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <strong>配信:</strong> Amazon Prime Video、Netflix、U-NEXT、ABEMA、TELASA、Hulu
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#musicInfo">
+                                <i class="bi bi-music-note-beamed me-2"></i> 主題歌・音楽
+                            </button>
+                        </h2>
+                        <div id="musicInfo" class="accordion-collapse collapse" data-bs-parent="#animeInfoAccordion">
+                            <div class="accordion-body">
+                                <div class="mb-3">
+                                    <strong>オープニングテーマ</strong><br>
+                                    <p>第1期:「イマジネーション」 / SPYAIR |「Ah Yeah!!」/ スキマスイッチ</p>
+                                    <p>第2期:「アイム・ア・ビリーバー」/ SPYAIR | 「FLY HIGH!!」/BURNOUT SYNDROMES</p>
+                                    <p>第3期:「ヒカリアレ」/ BURNOUT SYNDROMES</p>
+                                    <p>第4期:「PHOENIX」/ BURNOUT SYNDROMES |「突破口」/ SUPER BEAVER</p>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>エンディングテーマ</strong><br>
+                                    <p>第1期:「天地ガエシ」/ NICO Touches the Walls |「LEO」tacica | (OVA)「星をつかまえて」/ 石崎ひゅーい</p>
+                                    <p>第2期:「クライマー」/ Galileo Galilei | 「発熱」/ tacica</p>
+                                    <p>第3期:「マシ・マシ」/ NICO Touches the Walls</p>
+                                    <p>第4期:「決戦スピリット」/ CHiCO with HoneyWorks |「One Day」/ SPYAIR</p>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>主題歌</strong>
+                                    <p>劇場版ハイキュー‼ ゴミ捨て場の決戦:「オレンジ」/ SPYAIR</p>
+                                </div>
+                                <div>
+                                    <strong>劇伴:</strong><br>
+                                    林ゆうき、橘麻美
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- サイドバー -->
+            <div class="col-lg-4">
+                <!-- 評価カード -->
+                <div class="stat-card mb-4">
+                    <div class="text-center">
+                        <div class="rating-large mb-2">4.5</div>
+                        <div class="rating-stars fs-3 mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="mb-0"><a href="anime-review.html"
+                                class="link-light link-underline link-underline-opacity-0 link-underline-opacity-100-hover float-link">1,234件のレビュー</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- アクションボタン -->
+                <div class="d-grid gap-2 mb-4">
+                    <button class="btn btn-primary btn-lg action-btn">
+                        <i class="bi bi-star"></i> マイリストに追加
+                    </button>
+                    <button class="btn btn-outline-primary btn-lg action-btn">
+                        <i class="bi bi-pencil-square"></i> レビューを書く
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg action-btn">
+                        <i class="bi bi-share"></i> シェアする
+                    </button>
+                </div>
+
+                <!-- 統計情報 -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3"><i class="bi bi-bar-chart-fill"></i> 統計情報</h5>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>視聴中</span>
+                                <strong>8,234人</strong>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>視聴済み</span>
+                                <strong>2,456人</strong>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-primary" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>視聴予定</span>
+                                <strong>15,678人</strong>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-warning" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- タグ -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3"><i class="bi bi-tags-fill"></i> タグ</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-info">#スポーツ</span>
+                            <span class="badge bg-info">#青春</span>
+                            <span class="badge bg-info">#バレーボール</span>
+                            <span class="badge bg-info">#日常</span>
+                            <span class="badge bg-info">#成長</span>
+                            <span class="badge bg-info">#仲間</span>
+                            <span class="badge bg-info">#感動</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 関連リンク -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3"><i class="bi bi-link-45deg"></i> 関連リンク</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-globe"></i> 公式サイト
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-twitter-x"></i> 公式X
+                                </a>
+                            </li>
+                            <li class="mb-2">
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-youtube"></i> 公式YouTube
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-decoration-none">
+                                    <i class="bi bi-book"></i> 原作小説
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- キャラクター紹介 -->
+        <section class="mb-5" id="characters">
+            <h2 class="fw-bold mb-4"><i class="bi bi-people-fill"></i> キャラクター</h2>
+
+            <div class="accordion" id="characterAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#mainCharacters">
+                            烏野高校主要キャラ
+                        </button>
+                    </h2>
+                    <div id="mainCharacters" class="accordion-collapse collapse show"
+                        data-bs-parent="#characterAccordion">
+                        <div class="accordion-body">
+                            <div id="maincharacterCarousel" class="carousel slide main-carousel">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item active main-slide">
+                                        <div class="row justify-content-center g-3">
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111931.png"
+                                                            class="character-img" alt="日向翔陽">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">日向翔陽</h5>
+                                                        <p class="text-muted small mb-2">CV: 村瀬歩</p>
+                                                        <p class="card-text small">幼いころ見た“小さな巨人”の姿に憧れ、烏野高校に入学。
+                                                            類稀な瞬発力、跳躍力、そしてどんな時でも諦めない強い心を持ちながらも、中学時代は練習環境に恵まれずほぼ素人同然だった日向は、チームメイトや多くのライバルたちと出会い、飛躍的に成長。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111921.png"
+                                                            class="character-img" alt="影山飛雄">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">影山飛雄</h5>
+                                                        <p class="text-muted small mb-2">CV: 石川界人</p>
+                                                        <p class="card-text small">
+                                                            圧倒的センスでゲームを支配する、人呼んで“コートの王様”。中学時代から天才セッターと名を馳せていながらも、優秀故の横暴さからチーム内で孤立。しかし烏野に入部してからは面倒見の良い先輩たちや大人たちに支えられ、精神的にも少しずつ成長していく。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111941.png"
+                                                            class="character-img" alt="月島蛍">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">月島蛍</h5>
+                                                        <p class="text-muted small mb-2">CV: 内山昴輝</p>
+                                                        <p class="card-text small">
+                                                            高い身長と優れた洞察力を持っていながらも、入部当初は部活に対して冷めた態度を取っていましたが、幼馴染の山口の言葉と、チームメイトや他校の先輩たちとの交流でバレーへの向き合い方が変わっていく。烏野ブロック陣の柱を担う、相手を執拗に追いつめるクレバーなブロッカー。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="row justify-content-center g-3">
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111949.png"
+                                                            class="character-img" alt="山口忠">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">山口忠</h5>
+                                                        <p class="text-muted small mb-2">CV: 斉藤壮馬</p>
+                                                        <p class="card-text small">
+                                                            1年の中で唯一スタメンから外れたものの、人一倍練習を重ねる“努力の人”。気弱な性格だが、試合に出るための武器として烏野OB・嶋田からジャンプフローターサーブを教わり、徐々にピンチサーバーとして活躍。曲者揃いの1年をまとめる常識人。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111910.png"
+                                                            class="character-img" alt="田中龍之介">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">田中龍之介</h5>
+                                                        <p class="text-muted small mb-2">CV: 林勇</p>
+                                                        <p class="card-text small">
+                                                            東峰に匹敵するほどの強打の使い手で、ガッツ溢れるプレーが持ち味の烏野が誇る切り込み隊長。口調が荒く目つきも悪いため怖がられることも多いが、義理人情に厚く面倒見のいい兄貴肌。自分の不調やチームの危機に陥っても逆境を跳ね返し、チームを鼓舞するムードメーカー。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111857.png"
+                                                            class="character-img" alt="西谷夕">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">西谷夕</h5>
+                                                        <p class="text-muted small mb-2">CV: 岡本信彦</p>
+                                                        <p class="card-text small">
+                                                            チームで最も小柄な体格ながら、高い身体能力でチームの危機を幾度も救い、コート上での信頼を一身に受ける“烏野の守護神”。全国でも有数のレシーブ力を誇る。常に前向きな姿勢でチームを盛り上げ、烏野のメンタルを支えている。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="row justify-content-center g-3">
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111823.png"
+                                                            class="character-img" alt="澤村大地">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">澤村大地</h5>
+                                                        <p class="text-muted small mb-2">CV: 日野聡</p>
+                                                        <p class="card-text small">
+                                                            主将にして、プレー面でも精神面でもチームを支える大黒柱。器用で手堅いプレーで烏野全体のレベルを底上げし、スパイカーながらレシーブ力の高さにも定評がある。普段は穏やかで人当たりも良く頼れる兄のような存在ですが、部員が問題を起こすと一変して鬼と化す。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111835.png"
+                                                            class="character-img" alt="菅原孝支">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">菅原孝支</h5>
+                                                        <p class="text-muted small mb-2">CV: 入野自由</p>
+                                                        <p class="card-text small">
+                                                            爽やかなルックスとお茶目な性格でチームの雰囲気を和らげ、澤村と共にチームをまとめる副主将。影山の入部によって試合に出場する機会は減ったものの、丁寧なセットアップで多彩な攻撃を支える司令塔。烏野で孤立しそうになった影山に仲間を信頼する大切さを教える。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 111846.png"
+                                                            class="character-img" alt="東峰旭">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">東峰旭</h5>
+                                                        <p class="text-muted small mb-2">CV: 細谷佳正</p>
+                                                        <p class="card-text small">
+                                                            威圧感のある見た目とは裏腹に気が小さく繊細な心の持ち主。伊達工業との試合で自信をなくし部を離れていましたが、仲間たちの熱い思いに背中を押され再びコートへ。相手のブロックを弾き飛ばすほどの強烈スパイクを武器に、ここぞというところで決めてくれる絶対的エース。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button"
+                                    data-bs-target="#maincharacterCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+
+                                <button class="carousel-control-next" type="button"
+                                    data-bs-target="#maincharacterCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#subCharacters">
+                            ライバル校主要キャラ
+                        </button>
+                    </h2>
+                    <div id="subCharacters" class="accordion-collapse collapse show"
+                        data-bs-parent="#characterAccordion">
+                        <div class="accordion-body">
+                            <div id="subcharacterCarousel" class="carousel slide" data-bs-ride="false"
+                                data-bs-interval="false">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item active sub-slide">
+                                        <div class="row justify-content-center g-3">
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 014725.png"
+                                                            class="card-img-top character-img" alt="宮侑">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">宮侑</h5>
+                                                        <p class="text-muted small mb-2">CV: 宮野真守</p>
+                                                        <p class="card-text small">
+                                                            稲荷崎高校2年で「高校NO.1セッター」と称される実力者。丁寧なトスでスパイカーの能力を最大限に引き出し、強力な二刀流サーブも武器。双子の弟・治（おさむ）との連携や、圧倒的な向上心と負けず嫌いな性格が特徴対烏野戦では、日向と影山の専売特許である「変人速攻（マイナステンポ）」を、弟の治と共にぶっつけ本番で成功させた。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-27 164654.png"
+                                                            class="character-img" alt="宮治">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">宮治</h5>
+                                                        <p class="text-muted small mb-2">CV: 株元英彰</p>
+                                                        <p class="card-text small">
+                                                            稲荷崎高校2年生。ポジションはウィングスパイカー。侑と双子で”高校最強ツインズ”として有名。烏野高校戦では、「たとえ宮侑を崩しても、双子の治が補完する」と言われるほど、スムーズなセットアップと連係の良さを見せる。試合中、突然閃いた侑が烏野高校の”変人速攻”を仕掛けても即対応出来る、対応力の高さや防御など攻守に強烈な存在感を見せつけた。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-21 122233.png"
+                                                            class="character-img" alt="星海光来">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">星海光来</h5>
+                                                        <p class="text-muted small mb-2">CV: 花江夏樹</p>
+                                                        <p class="card-text small">
+                                                            鷗台高校バレーボール部2年生。ポジションはウィングスパイカー。体格の不利を補って余りあるほど非常に高い身体能力を持ち、技術的にもサーブ・レシーブ・トス・スパイク・ブロックとバレーボールのプレイ全てで全国トップクラスの能力を持つ作中屈指のオールラウンダー。かなり高いレベルで｢空中でブロックが見える｣プレイヤーでもあり、まさに次世代の「小さな巨人」。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="row justify-content-center g-3">
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 023843.png"
+                                                            class="character-img" alt="孤爪研磨">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">孤爪研磨</h5>
+                                                        <p class="text-muted small mb-2">CV: 梶裕貴</p>
+                                                        <p class="card-text small">
+                                                            バレー選手として身体能力の合計値（パワー、バネ、スタミナ、スピード）は作中最低値。特にスタミナ不足が顕著でチーム内では真っ先にバテてしまう。しかし、自チームの問題、相手チームの長所と短所、そして相手チームの意図を冷静に見抜き戦略をたて相手の気が付かない範囲で少しずつ少しずつ相手の意識を誘導し、自分たちの有利な状況に持っていく戦略的な行動ができる。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 103715.png"
+                                                            class="character-img" alt="黒尾鉄朗">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">黒尾鉄朗</h5>
+                                                        <p class="text-muted small mb-2">CV: 中村悠一</p>
+                                                        <p class="card-text small">
+                                                            音駒高校排球部主将。孤爪とは家の近い幼馴染。ステータス上は飛び抜けた武器はないものの、月島の師を務めたブロック力は勿論、MBながら控えリベロを凌ぐレシーブ力を持ち、チームでは研磨との熟練の速攻による得点源・つなぎ役・さらには貴重なジャンプサーバーとしてチームを支える。また公式で"冷静""策略家"と紹介された彼はどちらかというと頭脳派。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 104029.png"
+                                                            class="character-img" alt="木兎光太郎">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">木兎光太郎</h5>
+                                                        <p class="text-muted small mb-2">CV: 木村良平</p>
+                                                        <p class="card-text small">
+                                                            梟谷学園の主将でエース。全国で5本指に入るスパイカー。能力的にはサーブ・スパイクはもちろんレシーブも上手く、調子のいいときには三本指のエースたちにも勝るとも劣らないと評されている。ただし常識では考えられないほどの気分屋であり、常人からは計り知れない、というかまったくもって下らないとしか思えないことでいきなりテンションが下がってしまうのが最大の欠点。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="row justify-content-center g-3">
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 104528.png"
+                                                            class="character-img" alt="赤葦京治">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">赤葦京治</h5>
+                                                        <p class="text-muted small mb-2">CV: 逢坂良太</p>
+                                                        <p class="card-text small">
+                                                            2年生ながら副主将を務める優秀なセッター。部員の中では、少々面倒くさい性格をしている主将の木兎の扱いに最も長けている模様。冷めているかと思えば試合となると熱いところもあり、影山にツーアタックをされたときにイラッとしていたり(その後ツーアタックを返している)、月島の思惑を越えて木兎に攻撃させた際にニヤリと笑っていたりする。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 104927.png"
+                                                            class="character-img" alt="牛島若利">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">牛島若利</h5>
+                                                        <p class="text-muted small mb-2">CV: 竹内良太</p>
+                                                        <p class="card-text small">
+                                                            白鳥沢学園バレーボール部主将。全国三大エースの一角。そのスパイクの威力は他のスパイカー達と一線を画しており、西谷すら吹っ飛ばしてしまうほどの圧倒的威力で大砲と称される。高さとパワーのみでも非常に強力なスパイカーながら、それに加えて左利きであり右利きとの打点のズレや左右逆回転の掛かる球質からレシーブ、ブロック共に相手チームの対応を極めて困難にしている。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card character-card-small">
+                                                    <div class="img-wrapper">
+                                                        <img src="images/スクリーンショット 2026-01-28 105613.png"
+                                                            class="character-img" alt="及川徹">
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <h5 class="card-title fw-bold">及川徹</h5>
+                                                        <p class="text-muted small mb-2">CV: 浪川大輔</p>
+                                                        <p class="card-text small">
+                                                            青葉城西高校バレー部主将。影山は彼を見てサーブやブロックを覚えたとのこと。日向に「大王様」と呼ばれる。及川自ら「影山にはトス回しでは敵わない」と認めている。しかしそれ以外の能力で影山を上回る。超強力なサーブ・相手の弱点を見極める嗅覚などの能力があるが、及川の最大の武器は仲間の能力を100％引き出すことである。
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button"
+                                    data-bs-target="#subcharacterCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+
+                                <button class="carousel-control-next" type="button"
+                                    data-bs-target="#subcharacterCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer class="py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-film"></i> AnimeHub</h5>
+                        <p class="text-light">あなたの好きなアニメを見つけて、共有しよう。</p>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <h6 class="fw-bold mb-3">サイト情報</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-light text-decoration-none">About</a></li>
+                            <li><a href="#" class="text-light text-decoration-none">利用規約</a></li>
+                            <li><a href="#" class="text-light text-decoration-none">プライバシー</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <h6 class="fw-bold mb-3">サポート</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-light text-decoration-none">ヘルプ</a></li>
+                            <li><a href="#" class="text-light text-decoration-none">お問い合わせ</a></li>
+                            <li><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6 class="fw-bold mb-3">フォローする</h6>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="text-light"><i class="bi bi-twitter fs-4"></i></a>
+                            <a href="#" class="text-light"><i class="bi bi-instagram fs-4"></i></a>
+                            <a href="#" class="text-light"><i class="bi bi-youtube fs-4"></i></a>
+                            <a href="#" class="text-light"><i class="bi bi-discord fs-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="border-light">
+                <p class="text-center text-light mb-0">&copy; 2025 AnimeHub. All rights reserved.</p>
+            </div>
+        </footer>
+        <button id="backToTopBtn" class="btn shadow d-flex align-items-center justify-content-center">
+            <i class="bi bi-chevron-up"></i>
+        </button>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script type="text/javascript" src="common.js"></script>
+</body>
+
+</html>
